@@ -34,6 +34,7 @@ class RemotePlayerConfigStoreTest {
             val sources =
                 listOf(
                     "raw.githubusercontent.com/MetrolistGroup/faraday/main/player_configs.json",
+                    "raw.githubusercontent.com/MrMinerAA/faraday/master/registry/player_configs.json",
                     "cdn.jsdelivr.net/gh/MetrolistGroup/faraday@main/player_configs.json",
                     "github.com/MetrolistGroup/faraday/releases/download/tag/config.json",
                 )
@@ -45,6 +46,15 @@ class RemotePlayerConfigStoreTest {
                 for (authority in listOf("$host:8443", "user@$host", "user:pass@$host", "@$host")) {
                     assertNull(store.validatedSourceUrlOrNull("https://$authority/$path"))
                 }
+            }
+            for (untrusted in listOf(
+                "https://raw.githubusercontent.com/MrMinerAA/faraday/other/registry/player_configs.json",
+                "https://raw.githubusercontent.com/MrMinerAA/faraday/master/registry/../player_configs.json",
+                "https://raw.githubusercontent.com/MrMinerAA/faraday/master/registry/other.json",
+                "https://raw.githubusercontent.com/MrMinerAA/faraday-other/master/registry/player_configs.json",
+                "https://raw.githubusercontent.com/OtherOwner/faraday/master/registry/player_configs.json",
+            )) {
+                assertNull(store.validatedSourceUrlOrNull(untrusted))
             }
             val path = "/s/player/12345678/base.js"
             assertEquals(443, validatedPlayerScriptUrl("https://www.youtube.com$path").port)

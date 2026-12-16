@@ -579,7 +579,11 @@ class RemotePlayerConfigStore private constructor(
                         segment != null && segment != "." && segment != ".."
                     } &&
                     when (url.host) {
-                        "raw.githubusercontent.com" -> url.encodedPath.startsWith("/MetrolistGroup/faraday/")
+                        "raw.githubusercontent.com" -> {
+                            url.encodedPath.startsWith("/MetrolistGroup/faraday/") ||
+                                url.encodedPath == "/MrMinerAA/faraday/master/registry/player_configs.json"
+                        }
+
                         "cdn.jsdelivr.net" -> url.encodedPath.startsWith("/gh/MetrolistGroup/faraday@")
                         "github.com" -> url.encodedPath.startsWith("/MetrolistGroup/faraday/releases/download/")
                         else -> false

@@ -54,7 +54,7 @@ kotlin {
             implementation(libs.ktor.client.content.negotiation)
             implementation(libs.ktor.client.encoding)
             implementation(libs.ktor.serialization.kotlinx.json)
-            implementation("com.github.MetrolistGroup.quackjs:quackjs:0.1.4")
+            implementation("com.github.MrMinerAA.quackjs:quackjs:${providers.gradleProperty("quackJSVersion").get()}")
         }
         commonTest.dependencies {
             implementation(kotlin("test"))

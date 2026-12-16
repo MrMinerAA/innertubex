@@ -10,7 +10,7 @@ playlist, and player operations while adding:
 
 - SABR/UMP audio and video streaming with seekable segmented sources.
 - SABR video representation selection for host video playback.
-- Kotlin-only player cipher deobfuscation through hosted [QuackJS](https://github.com/MetrolistGroup/quackjs).
+- Kotlin-only player cipher deobfuscation through the [Silverwave QuackJS fork](https://github.com/MrMinerAA/quackjs), based on [upstream QuackJS](https://github.com/MetrolistGroup/quackjs).
 - Optional validated Faraday landmarks, hint-free discovery, and bounded compiled-player caches.
 - Isolated authenticated sessions with generation-safe cancellation.
 - Channel discovery, account switching support, and streaming music uploads.
@@ -53,16 +53,18 @@ InnerTubeX powers YouTube API access and stream extraction in a growing number o
 repositories {
     maven("https://jitpack.io") {
         content {
-            includeGroup("com.github.MetrolistGroup.innertubex")
-            includeGroup("com.github.MetrolistGroup.quackjs")
+            includeGroup("com.github.MrMinerAA.innertubex")
+            includeGroup("com.github.MrMinerAA.quackjs")
         }
     }
 }
 
 dependencies {
-    implementation("com.github.MetrolistGroup.innertubex:innertubex:v0.14.0")
+    implementation("com.github.MrMinerAA.innertubex:innertubex:<commit-sha>")
 }
 ```
+
+Replace `<commit-sha>` with the full commit ID of the Silverwave-maintained InnerTubeX branch.
 
 ## Minimal Usage
 
@@ -140,7 +142,7 @@ val stream = extractor.extract(
 
 ### Player cipher backend
 
-The common backend uses hosted `com.github.MetrolistGroup.quackjs:quackjs:0.1.4`,
+The common backend uses hosted `com.github.MrMinerAA.quackjs:quackjs:4b781e1b1e221de437e79aab755d58a2ab64d9ce`,
 without JavaScript engines, JNI, or bundled solver scripts. `preloadPlayerCode(url)`
 downloads and compiles the player off the UI thread; compiled programs are reused
 across batches and single calls. Unsupported players fail closed: affected formats

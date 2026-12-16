@@ -208,6 +208,11 @@ To test changes in the sibling `../quackjs` checkout without changing the hosted
 dependency, pass `-PuseLocalQuackJS`. This also works when Metrolist includes
 InnerTubeX with `-PuseLocalInnerTubeX -PuseLocalQuackJS`.
 
+For a build without JitPack, publish the QuackJS commit pinned by
+`quackJSVersion` to Maven local with `-PVERSION_NAME=<commit-sha>`.
+Then pass `-PuseMavenLocalQuackJS` to InnerTubeX. To isolate the repository,
+pass the same absolute `-Dmaven.repo.local=<directory>` to both Gradle builds.
+
 Watch configs that advertise `player_es6` first try the standard `player_ias`
 build for the same player hash, including when remote hints are unavailable.
 A failed preferred build still falls back to the exact supplied variant.
